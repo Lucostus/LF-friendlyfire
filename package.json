@@ -1,0 +1,14 @@
+{
+  "name": "lf-friendlyfire",
+  "private": true,
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build"
+  },
+  "dependencies": {
+    "@gepardec/slidev-theme-gepardec": "^2.5.0"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.0.0"
+  }
+}
