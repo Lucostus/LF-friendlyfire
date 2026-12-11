@@ -12,3 +12,6 @@ npm run dev
 
 Open the local URL printed by Slidev. Run `npm run build` to generate the
 static presentation in `dist/`.
+
+Pushes to `main` automatically build and deploy the presentation to GitHub Pages
+via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
