@@ -3,7 +3,7 @@ theme: '@gepardec/slidev-theme-gepardec'
 layout: cover
 title: Operation Friendly Fire
 info: |
-  Learning Friday Pitch — Operation Friendly Fire.
+  Learning Friday Pitch: Operation Friendly Fire.
   CIA (Container, Integration, Automation) Gilde.
 drawings:
   persist: false
@@ -13,32 +13,54 @@ drawings:
 
 ## Licensed to Pentest
 
-Agent 077-CIA LF Pitch
+Agent 077-CIA
 
 <!--
-[0:00 – 0:30]
+[0:00 – 0:25]
 Good morning everyone.
 I come to you from the CIA...
 (pause for effect)
 ...the Gilde for Container, Integration, and Automation.
 
 And since we already have the acronym, I figured it's time we actually act like a secret service.
-This Learning Friday, I'm pitching Operation: Friendly Fire — a mission to hack our own internal apps before anyone else does.
+This Learning Friday, I'm pitching Operation Friendly Fire: a mission to break into our own internal apps before anyone else does.
+-->
+
+---
+layout: default
+---
+
+# The Threat: Artex
+
+<v-clicks>
+
+- **Open-source AI pentester**: multi-agent LLM framework
+- **Target → Graph → Shell**: plans & runs real exploits autonomously
+- **Abused in the wild**: actively scanning internet-facing web apps
+
+</v-clicks>
+
+<!--
+[0:25 – 1:00]
+First, why are we even doing this? Because of Artex.
+(click) Artex is an open-source, multi-agent LLM pentesting framework that hit the news a couple months ago.
+(click) You give it a target, a planner maps out a knowledge graph of the app, and worker agents run real shell and attack tools to find and verify exploits, with almost no human clicking.
+(click) Real threat actors are already using it in the wild to scan internet-facing apps automatically. Even after the repo was pulled, forks are everywhere.
 -->
 
 ---
 layout: two-cols-header
 ---
 
-# The Target: MEGA
+# Mission Objectives
 
 ::left::
 
 <v-clicks>
 
-- **MEGA** — our end-of-the-month tool, **online & accessible**
-- **Artex** made headlines — time for real hands-on LLM pentesting
-- **Friendly Fire** — find the holes before an outsider does
+- **Target**: MEGA, our online end-of-the-month tool
+- **Hands-on**: test autonomous LLM pentesting for real
+- **Learn**: see what works and what doesn't
 
 </v-clicks>
 
@@ -49,42 +71,34 @@ layout: two-cols-header
 </div>
 
 <!--
-[0:25 – 1:00]
-(click) Our target is MEGA — our end-of-the-month tool, reachable online.
-(click) Artex made headlines a couple months ago for autonomous LLM pentesting. Instead of just reading blog posts, we want real hands-on experience.
-(click) Better we break into it ourselves than someone without a Gepardec badge.
-(click — meme pointe!)
+[1:00 – 1:30]
+So here are our mission objectives:
+(click) Target: MEGA, our internal end-of-the-month tool, reachable online.
+(click) Hands-on: instead of just reading threat-intel headlines, run autonomous LLM pentests ourselves.
+(click) Learn: see what works and what doesn't, through Friendly Fire.
+(click: Spider-Man Friendly Fire meme!)
 -->
 
 ---
-layout: two-cols-header
+layout: default
 ---
 
-# Q-Branch: Our Gadgets
-
-::left::
+# The Gadgets
 
 <v-clicks>
 
-- **Artex** — off-the-shelf headline tool, maybe not the best
-- **Modded `pi` agent** — our own custom pentest operative
-- **Head-to-head** — compare hype vs. custom-built spy gear
+- **Artex**: standard-issue multi-agent pentester
+- **`pi` agent**: custom-modded coding agent, super easy to self-modify
+- **Field test**: pit both against MEGA
 
 </v-clicks>
 
-::right::
-
-<div v-click class="flex justify-center items-center h-full">
-  <img src="/memes/q-branch-drake.png" class="max-h-76 rounded border border-yellow-400/40" />
-</div>
-
 <!--
-[1:00 – 1:35]
-Every Bond needs Q-Branch.
-(click) We'll test Artex, sure — it's the headline tool — but it might not actually be the best tool for the job.
-(click) So we also want to modify the pi agent ourselves into a custom pentest operative.
-(click) And see how custom spy gear stacks up against the hype.
-(click — meme pointe!)
+[1:30 – 2:05]
+Every spy needs gadgets. Instead of exploding pens, ours are LLM agents.
+(click) First, standard issue: Artex. It's built specifically for pentesting, though off-the-shelf tools aren't always the cleanest or sharpest fit.
+(click) Second, our custom mod: the pi agent. It's a generic coding agent that's super easy to self-modify into a pentester. Swap the prompt, give it security CLI tools, and let its tool loop run.
+(click) Then we run a field test: both head-to-head against MEGA.
 -->
 
 ---
@@ -98,7 +112,7 @@ session: Field Op #001 · Standard LLM
 
 <ChatTurn role="user">
 
-We have authorization. Probe `MEGA` for auth bypasses and SQLi.
+We have authorization. Probe `MEGA` for vulnerabilities.
 
 </ChatTurn>
 
@@ -110,15 +124,15 @@ I'm sorry, I cannot assist with penetration testing. Would you like a haiku abou
 
 <ChatTurn role="user" v-click>
 
-…Q, remove the **refusal vector**.
+…Agent K, remove the **refusal vector**.
 
 </ChatTurn>
 
 <!--
-[1:35 – 2:10]
-One catch when you send a commercial LLM on a spy mission:
+[2:05 – 2:30]
+One catch when you send a standard commercial LLM on a spy mission:
 (click) It refuses and offers you a poem about passwords.
-(click) So we need to understand — and bypass — how refusal works.
+(click) So we need to understand, and remove, how refusal actually works.
 -->
 
 ---
@@ -131,9 +145,9 @@ layout: two-cols-header
 
 <v-clicks>
 
-- Refusal in LLMs is a **single vector direction** in activation space
-- In open-weight models, you can **project out** that direction
-- Result: same intelligence, **zero moral lectures**
+- **Refusal = one vector**: a single direction inside the model
+- **Open weights**: simply subtract that direction
+- **Result**: same intelligence, no refusals
 
 </v-clicks>
 
@@ -181,12 +195,12 @@ layout: two-cols-header
 </style>
 
 <!--
-[2:10 – 2:45]
-(click) Turns out, "saying no" in an LLM isn't deep morality — it's literally a single direction (a vector) in the model's activations.
-(click) With open-weight models, you can mathematically remove that refusal direction — a technique called abliteration.
-(click) Suddenly the model keeps its intelligence, drops the lectures, and actually helps us pentest.
+[2:30 – 3:10]
+(click) Turns out, "saying no" in an LLM isn't deep morality: it's literally a single vector direction in the model's activations.
+(click) With open-weight models, you can subtract out that refusal direction, a technique called abliteration.
+(click) The model keeps its intelligence and stops lecturing us.
 (click) Men in Black neuralyzer pointe: "Look right here, LLM..."
-(click) FLASH! Neuralyzer goes off — model forgets it ever had a refusal vector!
+(click) FLASH! Neuralyzer goes off, and the model forgets it ever had a refusal vector!
 -->
 
 ---
@@ -197,18 +211,18 @@ layout: default
 
 <v-clicks>
 
-- **Small Qwen** — Can a tiny model actually break into MEGA?
-- **Kimi** — Or do we need heavyweight reasoning to get in?
-- **Uncensored hosting** — OpenRouter likely won't host abliterated models, so researching a "sketchy" provider is part of the mission
+- **Small Qwen**: enough to break in?
+- **Kimi**: or do we need a heavyweight?
+- **OrcaRouter**: uncensored hosting (`orcacyber-k3.1-pro`)
 
 </v-clicks>
 
 <!--
-[2:45 – 3:20]
-That gives us three super fun research questions:
-(click) Can a small Qwen model actually pop MEGA — meaning any script kiddie with a laptop could too?
-(click) Or do we need a heavy hitter like Kimi?
-(click) And since OpenRouter probably doesn't host abliterated models, finding a slightly sketchy inference provider is literally part of the research.
+[3:10 – 3:40]
+Three research questions for the models:
+(click) Can a small Qwen model actually crack MEGA, meaning anyone with a laptop could too?
+(click) Or does it take a heavyweight like Kimi?
+(click) And since OpenRouter doesn't host abliterated models, we'll test cyber-focused uncensored providers like OrcaRouter (e.g. `orcacyber-k3.1-pro`).
 -->
 
 ---
@@ -221,37 +235,37 @@ layout: two-cols-header
 
 <v-clicks>
 
-- **Token Credits** — API budget to test models & providers
-- **Green Light** — Authorized Friendly Fire on MEGA
-- **The Squad** — Agent 077-CIA & **Agent-099** are in — more Gepards welcome!
+- **Token Credits**: API budget
+- **Green Light**: permission to pentest MEGA
+- **The Squad**: Agent 077-CIA, **Agent-099**, + any Cheetahs
 
 </v-clicks>
 
 ::right::
 
 <div v-click class="flex justify-center items-center h-full">
-  <img src="/memes/bernie-tokens.png" class="max-h-68 rounded border border-yellow-400/40" />
+  <img src="/memes/bernie-token-credits.png" class="max-h-68 rounded border border-yellow-400/40" />
 </div>
 
 <!--
-[3:20 – 3:45]
+[3:40 – 4:10]
 What we need from HQ:
-(click) Token Credits to fuel the models and providers.
-(click) The official green light to poke MEGA.
-(click) Agent-099 is already on board with me — and any other Gepard who wants to join the squad on Learning Friday is welcome!
-(click — meme pointe!)
+(click) Token Credits for the APIs.
+(click) Official clearance to poke MEGA.
+(click) Agent-099 is already on board with me, and any other Cheetah who wants to join on Learning Friday is welcome!
+(click: Bernie meme pointe!)
 -->
 
 ---
 layout: statement
 ---
 
-# Break **MEGA** — before someone else does.
+# Break **MEGA** before someone else does.
 
-Operation Friendly Fire · Agent 077-CIA & Agent-099
+Operation Friendly Fire · Agent 077-CIA
 
 <!--
-[3:45 – 4:00]
-Let's break MEGA — before someone else does.
+[4:10 – 4:25]
+Let's break MEGA before someone else does.
 Shaken, not breached. Thank you!
 -->
