@@ -11,56 +11,56 @@ drawings:
 
 # Operation Friendly Fire
 
-## Licensed to Pentest
+## Lizenz zum Pentesten
 
 Agent 077-CIA
 
 <!--
 [0:00 – 0:25]
-Good morning everyone.
-I come to you from the CIA...
-(pause for effect)
-...the Gilde for Container, Integration, and Automation.
+Guten Morgen zusammen.
+Ich komme von der CIA...
+(kurze Pause für den Effekt)
+...der Gilde für Container, Integration und Automation.
 
-And since we already have the acronym, I figured it's time we actually act like a secret service.
-This Learning Friday, I'm pitching Operation Friendly Fire: a mission to break into our own internal apps before anyone else does.
+Und wenn wir schon das Kürzel haben, dachte ich mir: Zeit, dass wir uns auch wie ein Geheimdienst benehmen.
+Für diesen Learning Friday pitche ich Operation Friendly Fire: eine Mission, um in unsere eigenen internen Apps einzubrechen, bevor es jemand anderes tut.
 -->
 
 ---
 layout: default
 ---
 
-# The Threat: Artex
+# Bedrohung: Artex
 
 <v-clicks>
 
-- **Open-source AI pentester**: multi-agent LLM framework
-- **Target → Graph → Shell**: plans & runs real exploits autonomously
-- **Abused in the wild**: actively scanning internet-facing web apps
+- **Open-Source KI-Pentester**: Multi-Agent-LLM-Framework
+- **Target → Graph → Shell**: plant & führt echte Exploits autonom aus
+- **Aktiv im Einsatz**: scannt bereits öffentlich erreichbare Web-Apps
 
 </v-clicks>
 
 <!--
 [0:25 – 1:00]
-First, why are we even doing this? Because of Artex.
-(click) Artex is an open-source, multi-agent LLM pentesting framework that hit the news a couple months ago.
-(click) You give it a target, a planner maps out a knowledge graph of the app, and worker agents run real shell and attack tools to find and verify exploits, with almost no human clicking.
-(click) Real threat actors are already using it in the wild to scan internet-facing apps automatically. Even after the repo was pulled, forks are everywhere.
+Zuerst: Warum machen wir das überhaupt? Wegen Artex.
+(Klick) Artex ist ein Open-Source-Multi-Agent-LLM-Framework fürs Pentesting, das vor ein paar Monaten in den News war.
+(Klick) Man gibt ihm ein Ziel, ein Planner baut einen Knowledge Graph der App auf, und Worker-Agents führen echte Shell- und Angriffstools aus, um Exploits zu finden und zu verifizieren, fast ganz ohne menschliches Klicken.
+(Klick) Echte Angreifer nutzen es bereits aktiv, um öffentlich erreichbare Web-Apps automatisch zu scannen. Auch nachdem das Repo offline ging, gibt es überall Forks.
 -->
 
 ---
 layout: two-cols-header
 ---
 
-# Mission Objectives
+# Missionsziele
 
 ::left::
 
 <v-clicks>
 
-- **Target**: MEGA, our online end-of-the-month tool
-- **Hands-on**: test autonomous LLM pentesting for real
-- **Learn**: see what works and what doesn't
+- **Ziel**: MEGA, unser Online-Monatsabschluss-Tool
+- **Hands-on**: autonomes LLM-Pentesting praktisch testen
+- **Lernen**: sehen, was funktioniert und was nicht
 
 </v-clicks>
 
@@ -72,82 +72,81 @@ layout: two-cols-header
 
 <!--
 [1:00 – 1:30]
-So here are our mission objectives:
-(click) Target: MEGA, our internal end-of-the-month tool, reachable online.
-(click) Hands-on: instead of just reading threat-intel headlines, run autonomous LLM pentests ourselves.
-(click) Learn: see what works and what doesn't, through Friendly Fire.
-(click: Spider-Man Friendly Fire meme!)
+Hier also unsere Missionsziele:
+(Klick) Ziel: MEGA, unser internes Monatsabschluss-Tool, das online erreichbar ist.
+(Klick) Hands-on: statt nur Security-Headlines zu lesen, führen wir autonome LLM-Pentests selbst durch.
+(Klick) Lernen: herausfinden, was funktioniert und was nicht, per Friendly Fire.
+(Klick: Spider-Man Friendly-Fire-Meme!)
 -->
 
 ---
 layout: default
 ---
 
-# The Gadgets
+# Die Gadgets
 
 <v-clicks>
 
-- **Artex**: standard-issue multi-agent pentester
-- **`pi` agent**: custom-modded coding agent, super easy to self-modify
-- **Field test**: pit both against MEGA
+- **Artex**: fertiger Multi-Agent-Pentester
+- **`pi`-Agent**: generischer Coding-Agent, extrem leicht selbst anpassbar
 
 </v-clicks>
 
 <!--
 [1:30 – 2:05]
-Every spy needs gadgets. Instead of exploding pens, ours are LLM agents.
-(click) First, standard issue: Artex. It's built specifically for pentesting, though off-the-shelf tools aren't always the cleanest or sharpest fit.
-(click) Second, our custom mod: the pi agent. It's a generic coding agent that's super easy to self-modify into a pentester. Swap the prompt, give it security CLI tools, and let its tool loop run.
-(click) Then we run a field test: both head-to-head against MEGA.
+Jeder Spion braucht Gadgets. Statt explodierender Kugelschreiber sind unsere eben LLM-Agents.
+(Klick) Zuerst die Standardausrüstung: Artex. Speziell fürs Pentesting gebaut, wobei fertige Multi-Agent-Tools nicht immer die sauberste oder treffsicherste Lösung sind.
+(Klick) Zweitens unser Eigenbau: der pi-Agent. Ein generischer Coding-Agent, der extrem leicht selbst anpassbar ist. Prompt tauschen, Security-CLI-Tools dazu und den Tool-Loop laufen lassen.
+Beide lassen wir dann direkt gegen MEGA antreten.
 -->
 
 ---
 layout: conversation
-session: Field Op #001 · Standard LLM
+session: Einsatz #001 · Standard-LLM
 ---
 
-# The "Safety" Problem
+# Das „Safety“-Problem
 
 ::turns::
 
 <ChatTurn role="user">
 
-We have authorization. Probe `MEGA` for vulnerabilities.
+Wir haben die Freigabe. Prüfe `MEGA` auf Schwachstellen.
 
 </ChatTurn>
 
 <ChatTurn role="agent" v-click>
 
-I'm sorry, I cannot assist with penetration testing. Would you like a haiku about strong passwords instead?
+Es tut mir leid, beim Penetration Testing kann ich nicht helfen. Möchtest du stattdessen ein Haiku über sichere Passwörter?
 
 </ChatTurn>
 
 <ChatTurn role="user" v-click>
 
-…Agent K, remove the **refusal vector**.
+…Agent K, entferne den **Refusal-Vektor**.
 
 </ChatTurn>
 
 <!--
 [2:05 – 2:30]
-One catch when you send a standard commercial LLM on a spy mission:
-(click) It refuses and offers you a poem about passwords.
-(click) So we need to understand, and remove, how refusal actually works.
+Ein Haken, wenn man ein normales kommerzielles LLM auf eine Spionagemission schickt:
+(Klick) Es weigert sich und bietet einem ein Gedicht über Passwörter an.
+(Klick) Also müssen wir verstehen, wie diese Ablehnung funktioniert, und sie entfernen.
 -->
 
 ---
 layout: two-cols-header
 ---
 
-# Abliteration: Deleting "No"
+# Abliteration: „Nein“ löschen
 
 ::left::
 
 <v-clicks>
 
-- **Refusal = one vector**: a single direction inside the model
-- **Open weights**: simply subtract that direction
-- **Result**: same intelligence, no refusals
+- **Ablehnung = ein Vektor**: eine einzelne Richtung im Modell
+- **Open-Weight-Modelle**: diese Richtung einfach abziehen
+- **Ergebnis**: gleiche Intelligenz, keine Ablehnungen
 
 </v-clicks>
 
@@ -196,48 +195,48 @@ layout: two-cols-header
 
 <!--
 [2:30 – 3:10]
-(click) Turns out, "saying no" in an LLM isn't deep morality: it's literally a single vector direction in the model's activations.
-(click) With open-weight models, you can subtract out that refusal direction, a technique called abliteration.
-(click) The model keeps its intelligence and stops lecturing us.
-(click) Men in Black neuralyzer pointe: "Look right here, LLM..."
-(click) FLASH! Neuralyzer goes off, and the model forgets it ever had a refusal vector!
+(Klick) Wie sich zeigt, ist „Nein sagen“ in einem LLM keine tiefe Moral: es ist buchstäblich eine einzelne Vektorrichtung im Modell.
+(Klick) Bei Open-Weight-Modellen kann man diese Ablehnungsrichtung einfach abziehen: das nennt sich Abliteration.
+(Klick) Das Modell bleibt genauso schlau und hört auf, uns zu belehren.
+(Klick) Men-in-Black-Neuralyzer-Pointe: „Schau mal kurz hierher, LLM...“
+(Klick) BLITZ! Der Neuralyzer löst aus, und das Modell vergisst seinen Refusal-Vektor!
 -->
 
 ---
 layout: default
 ---
 
-# The Operatives
+# Die Agenten
 
 <v-clicks>
 
-- **Small Qwen**: enough to break in?
-- **Kimi**: or do we need a heavyweight?
-- **OrcaRouter**: uncensored hosting (`orcacyber-k3.1-pro`)
+- **Kleines Qwen**: reicht das schon zum Einbrechen?
+- **Kimi**: oder braucht es ein Schwergewicht?
+- **OrcaRouter**: unzensiertes Hosting (`orcacyber-k3.1-pro`)
 
 </v-clicks>
 
 <!--
 [3:10 – 3:40]
-Three research questions for the models:
-(click) Can a small Qwen model actually crack MEGA, meaning anyone with a laptop could too?
-(click) Or does it take a heavyweight like Kimi?
-(click) And since OpenRouter doesn't host abliterated models, we'll test cyber-focused uncensored providers like OrcaRouter (e.g. `orcacyber-k3.1-pro`).
+Drei Forschungsfragen zu den Modellen:
+(Klick) Schafft schon ein kleines Qwen-Modell den Einbruch in MEGA, also theoretisch jeder mit einem Laptop?
+(Klick) Oder braucht es ein Schwergewicht wie Kimi?
+(Klick) Und da OpenRouter keine abliterated Modelle hostet, testen wir spezialisierte, unzensierte Anbieter wie OrcaRouter (z. B. `orcacyber-k3.1-pro`).
 -->
 
 ---
 layout: two-cols-header
 ---
 
-# What We Need From HQ
+# Was wir vom HQ brauchen
 
 ::left::
 
 <v-clicks>
 
-- **Token Credits**: API budget
-- **Green Light**: permission to pentest MEGA
-- **The Squad**: Agent 077-CIA, **Agent-099**, + any Cheetahs
+- **Token Credits**: API-Budget
+- **Grünes Licht**: Freigabe zum Pentesten von MEGA
+- **Das Team**: Agent 077-CIA, **Agent-099**, + weitere Geparden
 
 </v-clicks>
 
@@ -249,23 +248,23 @@ layout: two-cols-header
 
 <!--
 [3:40 – 4:10]
-What we need from HQ:
-(click) Token Credits for the APIs.
-(click) Official clearance to poke MEGA.
-(click) Agent-099 is already on board with me, and any other Cheetah who wants to join on Learning Friday is welcome!
-(click: Bernie meme pointe!)
+Was wir vom HQ brauchen:
+(Klick) Token Credits fürs API-Budget.
+(Klick) Offizielle Freigabe, um MEGA zu testen.
+(Klick) Agent-099 ist schon mit an Bord, und alle weiteren Geparden, die am Learning Friday mitmachen wollen, sind herzlich willkommen!
+(Klick: Bernie-Meme-Pointe!)
 -->
 
 ---
 layout: statement
 ---
 
-# Break **MEGA** before someone else does.
+# **MEGA** hacken, bevor es jemand anderes tut.
 
 Operation Friendly Fire · Agent 077-CIA
 
 <!--
 [4:10 – 4:25]
-Let's break MEGA before someone else does.
-Shaken, not breached. Thank you!
+Hacken wir MEGA, bevor es jemand anderes tut.
+Geschüttelt, nicht gehackt. Danke!
 -->
